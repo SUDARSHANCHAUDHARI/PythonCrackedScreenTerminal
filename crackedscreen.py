@@ -682,6 +682,7 @@ def main():
                     else: out.append('▀')
                 if y<rows-1: out.append('\r\n')
             sys.stdout.write(''.join(out)); sys.stdout.flush()
+    except KeyboardInterrupt: return 0
     finally: leave()
 
 if __name__=='__main__': sys.exit(main())
