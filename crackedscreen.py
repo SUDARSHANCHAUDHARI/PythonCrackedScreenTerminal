@@ -637,6 +637,7 @@ def main():
         sys.stdout.write('\x1b[?1006l\x1b[?1000l\x1b[0m\x1b[?25h\x1b[?1049l'); sys.stdout.flush()
     def on_tstp(signum, frame): suspend[0]=True
     if hasattr(signal,'SIGTSTP'): signal.signal(signal.SIGTSTP,on_tstp)
+    for sig in (signal.SIGTERM, signal.SIGHUP): signal.signal(sig, lambda n, _: sys.exit(128 + n))
     enter()
     try:
         while True:
