@@ -680,7 +680,7 @@ def main():
                     a,b=pix[y*2][x],pix[y*2+1][x]; c=(*a,*b)
                     if c!=last: out.append('\x1b[38;2;%d;%d;%d;48;2;%d;%d;%dm▀'%c); last=c
                     else: out.append('▀')
-                out.append('\r\n')
+                if y<rows-1: out.append('\r\n')
             sys.stdout.write(''.join(out)); sys.stdout.flush()
     finally: leave()
 
